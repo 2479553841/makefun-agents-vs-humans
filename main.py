@@ -23,8 +23,7 @@ SENTENCE = (
 def main() -> None:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     out_dir.mkdir(parents=True, exist_ok=True)
-    # The grader reads outputs as another user: directories 0755, files 0644.
-    os.chmod(out_dir, 0o755)
+    # The grader reads outputs as another user: files 0644.
     target = out_dir / "entry.txt"
     target.write_text(SENTENCE, encoding="utf-8")
     os.chmod(target, 0o644)
